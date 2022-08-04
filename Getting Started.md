@@ -1,4 +1,3 @@
-# Getting Started
 B-JDA provides high level API for creating a modern Discord Bot
 You will learn to create a todo bot in this tutorial.
 
