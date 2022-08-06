@@ -5,3 +5,4 @@
 * ### [Builder Utilities](./Builder-Utilities)
 * ### [Modals](./Modals)
 * ### [Update Message](./Update-Message)
+* ### [Component Syntax](./Component-Syntax)

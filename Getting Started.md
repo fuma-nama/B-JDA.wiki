@@ -18,7 +18,7 @@ val TodoCommands = SuperCommandGroup.create(
 fun createTodo() = command(name = "create", description = "Create a Todo List") {
     execute {
         val ui = UI(
-            TodoApp {},
+            TodoApp..{},
         )
 
         ui.reply(event) {
@@ -89,13 +89,13 @@ Create the AddTodo Modal
 ```kotlin
 val AddTodoModal = modal(
     title = "Add Todo",
-    Row(
-        input(
-            id = "todo",
-            label = "Todo",
+    row {
+        input("todo") {
+            id = "todo"
+            label = "Todo"
             placeholder = "Your todo context here"
-        )
-    )
+        }
+    } 
 )
 ```
 
@@ -118,22 +118,21 @@ val TodoExample = component {
     };
 
     {
-        + Content("**Todo List**")
+        content("**Todo List**")
 
         + todos.mapIndexed { i, text ->
-            Text()..{
+            Text(text)..{
                 key = i
-                content = text
-                type = TextType.CODE_BLOCK
+                style = TextStyle.CODE_BLOCK
             }
         }
 
-        + Row(
-            Button.primary(
-                id = onAddTodo,
-                label = "Add Todo"
-            )
-        )
+        row {
+            button("Add Todo") {
+                id = onAddTodo
+                style = ButtonStyle.PRIMARY
+            }
+        }
     }
 }
 ```
